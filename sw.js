@@ -1,4 +1,4 @@
-const V='dizitakip-v3';
+const V='dizitakip-v4';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./icon-badge.png','./sc-next.png','./sc-upcoming.png','./sc-search.png','./sc-movies.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='dizitakip-img').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
